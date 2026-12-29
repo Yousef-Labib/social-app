@@ -1,15 +1,18 @@
 import { Outlet } from "react-router";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Navbar from "../../Components/Navbar/Navbar";
 
-// Layout for the pages after login: top bar + page content
 export default function Layout() {
   return (
-    <div className="min-h-screen bg-canvas">
+    <>
       <Navbar />
-      {/* pt = height of the top bar, pb = height of the mobile bottom bar */}
-      <main className="mx-auto flex w-full max-w-6xl justify-center px-4 pt-20 pb-24 md:pb-10">
+      <div className="min-h-screen bg-amber-400 justify-center items-center flex">
         <Outlet />
-      </main>
-    </div>
+      </div>
+
+      {/* one container for the whole app */}
+      <ToastContainer position="bottom-right" autoClose={3000} theme="colored" />
+    </>
   );
 }

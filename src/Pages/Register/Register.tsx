@@ -78,12 +78,16 @@ export default function Register() {
   };
 
   return (
-    <div>
-      <h1 className="text-3xl font-extrabold text-slate-900">Create your account</h1>
-      <p className="mt-2 text-slate-500">It takes less than a minute.</p>
+    <div className="w-full max-w-md px-4 pt-24 pb-10">
+      <div className="rounded-2xl bg-white p-8 shadow-2xl">
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-gray-800">Create your account</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Fill in your details to get started.
+          </p>
+        </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-8 flex flex-col gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           <TextField
             name="name"
             value={values.name}
@@ -91,7 +95,7 @@ export default function Register() {
             isInvalid={!!errors.name}
           >
             <Label>Name</Label>
-            <Input className="border border-slate-300" placeholder="John Doe" autoComplete="name" />
+            <Input placeholder="John Doe" autoComplete="name" />
             <FieldError>{errors.name}</FieldError>
           </TextField>
 
@@ -102,52 +106,37 @@ export default function Register() {
             isInvalid={!!errors.username}
           >
             <Label>Username</Label>
-            <Input className="border border-slate-300" placeholder="johndoe" autoComplete="username" />
+            <Input placeholder="johndoe" autoComplete="username" />
             <FieldError>{errors.username}</FieldError>
           </TextField>
-        </div>
 
-        <TextField
-          name="email"
-          type="email"
-          value={values.email}
-          onChange={handleChange("email")}
-          isInvalid={!!errors.email}
-        >
-          <Label>Email</Label>
-          <Input className="border border-slate-300" placeholder="name@example.com" autoComplete="email" />
-          <FieldError>{errors.email}</FieldError>
-        </TextField>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          {/* Date of birth */}
           <TextField
-            name="dateOfBirth"
-            type="date"
-            value={values.dateOfBirth}
-            onChange={handleChange("dateOfBirth")}
-            isInvalid={!!errors.dateOfBirth}
+            name="email"
+            type="email"
+            value={values.email}
+            onChange={handleChange("email")}
+            isInvalid={!!errors.email}
           >
-            <Label>Date of birth</Label>
-            <Input className="border border-slate-300" min="1900-01-01" max={today} autoComplete="bday" />
-            <FieldError>{errors.dateOfBirth}</FieldError>
+            <Label>Email</Label>
+            <Input placeholder="name@example.com" autoComplete="email" />
+            <FieldError>{errors.email}</FieldError>
           </TextField>
 
           {/* Gender */}
           <fieldset>
-            <legend className="mb-1 text-sm font-medium text-slate-900">Gender</legend>
-            <div className="grid grid-cols-2 gap-2">
+            <legend className="mb-1 text-sm font-medium text-gray-800">Gender</legend>
+            <div className="grid grid-cols-2 gap-3">
               {genderOptions.map((option) => {
                 const selected = values.gender === option.value;
                 return (
                   <label
                     key={option.value}
-                    className={`flex h-10 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors focus-within:ring-2 focus-within:ring-main/50 ${
+                    className={`flex cursor-pointer items-center justify-center rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-within:ring-2 focus-within:ring-main/50 ${
                       selected
-                        ? "border-main bg-main-soft text-main"
+                        ? "border-main bg-main/10 text-main"
                         : errors.gender
-                          ? "border-red-500 text-slate-700 hover:bg-slate-50"
-                          : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                          ? "border-red-500 text-gray-700 hover:bg-gray-50"
+                          : "border-gray-300 text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     <input
@@ -169,47 +158,60 @@ export default function Register() {
               </p>
             )}
           </fieldset>
-        </div>
 
-        <TextField
-          name="password"
-          type="password"
-          value={values.password}
-          onChange={handleChange("password")}
-          isInvalid={!!errors.password}
-        >
-          <Label>Password</Label>
-          <Input className="border border-slate-300" placeholder="At least 8 characters" autoComplete="new-password" />
-          <FieldError>{errors.password}</FieldError>
-        </TextField>
+          {/* Date of birth */}
+          <TextField
+            name="dateOfBirth"
+            type="date"
+            value={values.dateOfBirth}
+            onChange={handleChange("dateOfBirth")}
+            isInvalid={!!errors.dateOfBirth}
+          >
+            <Label>Date of birth</Label>
+            <Input min="1900-01-01" max={today} autoComplete="bday" />
+            <FieldError>{errors.dateOfBirth}</FieldError>
+          </TextField>
 
-        <TextField
-          name="rePassword"
-          type="password"
-          value={values.rePassword}
-          onChange={handleChange("rePassword")}
-          isInvalid={!!errors.rePassword}
-        >
-          <Label>Confirm password</Label>
-          <Input className="border border-slate-300" placeholder="Repeat your password" autoComplete="new-password" />
-          <FieldError>{errors.rePassword}</FieldError>
-        </TextField>
+          <TextField
+            name="password"
+            type="password"
+            value={values.password}
+            onChange={handleChange("password")}
+            isInvalid={!!errors.password}
+          >
+            <Label>Password</Label>
+            <Input placeholder="At least 8 characters" autoComplete="new-password" />
+            <FieldError>{errors.password}</FieldError>
+          </TextField>
 
-        <Button
-          type="submit"
-          isPending={isSubmitting}
-          className="mt-1 h-12 w-full rounded-full bg-main font-semibold text-white"
-        >
-          Create account
-        </Button>
-      </form>
+          <TextField
+            name="rePassword"
+            type="password"
+            value={values.rePassword}
+            onChange={handleChange("rePassword")}
+            isInvalid={!!errors.rePassword}
+          >
+            <Label>Confirm password</Label>
+            <Input placeholder="Repeat your password" autoComplete="new-password" />
+            <FieldError>{errors.rePassword}</FieldError>
+          </TextField>
 
-      <p className="mt-8 text-center text-sm text-slate-500">
-        Already have an account?{" "}
-        <Link to="/login" className="font-semibold text-main hover:underline">
-          Log in
-        </Link>
-      </p>
+          <Button
+            type="submit"
+            isPending={isSubmitting}
+            className="mt-2 w-full bg-main text-white"
+          >
+            Create account
+          </Button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-500">
+          Already have an account?{" "}
+          <Link to="/login" className="font-semibold text-main hover:underline">
+            Log in
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }
